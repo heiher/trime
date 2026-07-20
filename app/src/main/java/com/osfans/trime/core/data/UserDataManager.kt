@@ -43,6 +43,7 @@ object UserDataManager {
       patch:
         schema_list:
           - schema: pinyin_simp
+          - schema: zhengma
     """
 
     private val lock = Mutex()
