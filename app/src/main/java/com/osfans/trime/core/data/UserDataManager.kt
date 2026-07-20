@@ -42,7 +42,6 @@ object UserDataManager {
     private const val SCHEMA_LIST_CUSTOM_PATCH = """
       patch:
         schema_list:
-          - schema: pinyin_simp
           - schema: zhengma
     """
 
