@@ -1,0 +1,409 @@
+# Trime custom style settings
+# encoding: utf-8
+
+config_version: "3.0"
+name: 簡潔 #方案名稱
+author: hev #作者資訊
+
+style:
+  auto_caps: false #自動句首大寫:true|false|ascii
+  candidate_font: han.ttf #候選字型
+  candidate_padding: 5 #候選項內邊距
+  candidate_spacing: 0.5 #候選間距
+  candidate_text_size: 18 #候選字號
+  candidate_view_height: 28 #候選區高度
+  comment_font: comment.ttf #編碼提示字型
+  comment_height: 12 #編碼提示區高度
+  comment_text_size: 12 #編碼提示字號
+  hanb_font: hanb.ttf #擴充字型
+  horizontal_gap: 5 #鍵水平間距
+  key_font: symbol.ttf #鍵盤字型
+  key_height: 44 #鍵高
+  key_long_text_size: 14 #長標籤字號
+  key_text_size: 22 #鍵字號
+  key_width: 10.0 #鍵寬，佔螢幕寬的百分比
+  label_text_size: 22 #標籤字號
+  label_font: label.ttf #編標籤字型
+  latin_font: latin.ttf #西文字型
+  keyboard_height: 220 #锁定键盘高度，避免切换时键盘高度变化而造成闪烁
+  keyboard_height_land: 168 #锁定横屏下键盘高度，避免切换时键盘高度变化而造成闪烁
+  round_corner: 7 #按鍵圓角半徑
+  shadow_radius: 0.0 #按鍵陰影半徑
+  symbol_font: symbol.ttf #符號字型
+  symbol_text_size: 10 #符號字號
+  text_font: latin.ttf #編碼字型
+  #text_height: 22 #編碼區高度
+  vertical_gap: 6 #鍵盤行距
+
+fallback_colors:
+  candidate_text_color: text_color
+  comment_text_color: candidate_text_color
+  border_color: back_color
+  candidate_separator_color: border_color
+  hilited_text_color: text_color
+  hilited_back_color: back_color
+  hilited_candidate_text_color: hilited_text_color
+  hilited_candidate_back_color: hilited_back_color
+  hilited_comment_text_color: comment_text_color
+  text_back_color: back_color
+  hilited_key_back_color: hilited_candidate_back_color
+  hilited_key_text_color: hilited_candidate_text_color
+  hilited_key_symbol_color: hilited_comment_text_color
+  hilited_off_key_back_color: hilited_key_back_color
+  hilited_on_key_back_color: hilited_key_back_color
+  hilited_off_key_text_color: hilited_key_text_color
+  hilited_on_key_text_color: hilited_key_text_color
+  key_back_color: back_color
+  key_border_color: border_color
+  key_text_color: candidate_text_color
+  key_symbol_color: comment_text_color
+  keyboard_back_color: border_color
+  label_color: candidate_text_color
+  off_key_back_color: key_back_color
+  off_key_text_color: key_text_color
+  on_key_back_color: hilited_key_back_color
+  on_key_text_color: hilited_key_text_color
+  preview_back_color: key_back_color
+  preview_text_color: key_text_color
+  shadow_color: border_color
+
+preset_color_schemes:
+  default:
+    name: 簡潔
+    author: "hev <r@hev.cc>"
+    text_color: 0x666666
+    candidate_text_color: 0x000000
+    back_color: 0xFFFFFF
+    border_color: 0xE2E2E2
+    hilited_text_color: 0x000000
+    hilited_back_color: 0xFFFFFF
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_candidate_back_color: 0x3975CE
+
+preset_keys:
+  # 編輯
+  Shift_L: {label: Shift, send: Shift_L, shift_lock: long}
+  Return: {label: Enter, send: Return}
+  Hide: {label: ⌵, send: BACK}
+  BackSpace: {label: ⌫, repeatable: true, send: BackSpace}
+  space: {repeatable: false, functional: false, send: space}
+  select_all: {label: 全選, send: Control+a}
+  cut: {label: 剪下, send: Control+x}
+  copy: {label: 複製, send: Control+c}
+  paste: {label: 貼上, send: Control+v}
+  # Shell 符号直接输出半角字符
+  ShellHash: {label: '#', commit: '#'}
+  ShellDollar: {label: '$', commit: '$'}
+  ShellEqualsSign: {label: '=', commit: '='}
+  ShellPipe: {label: '|', commit: '|'}
+  ShellAmpersand: {label: '&', commit: '&'}
+  ShellBackslashSign: {label: '\', commit: '\'}
+  # rime狀態
+  Mode_switch: {toggle: ascii_mode, send: SWITCH_CHARSET, states: [ 中文, 西文 ]}
+  # trime設定
+  Keyboard_symbols: {label: 符號, send: Eisu_toggle, select: symbols}
+  Keyboard_number: {label: 數字, send: Eisu_toggle, select: number}
+  Keyboard_default: {label: 返回, send: Eisu_toggle, select: .default}
+  Keyboard_prev: {label: ▲, send: Eisu_toggle, select: symbols}
+  Keyboard_next: {label: ▼, send: Eisu_toggle, select: symbols_e}
+  # 切换键盘
+  # 固定栏按标签测宽，用对称留白加宽空格键并平衡两侧按键。
+  LiquidCategories: {label: "\u2002☰\u2002", send: FUNCTION, command: liquid_keyboard, option: "TABS"}
+  LiquidSpace: {label: "\u2002空格\u2002", send: space}
+  LiquidBackSpace: {label: "\u2002⌫\u2002", repeatable: true, send: BackSpace}
+  liquid_keyboard_exit: { label: 返回, send: FUNCTION, command: liquid_keyboard, option: "-1" }
+  liquid_keyboard_history: { label: 扩展, send: FUNCTION, command: liquid_keyboard, option: "常用" }
+
+preset_keyboards:
+  default:
+    name: 26鍵
+    author: "hev <r@hevcc>"
+    ascii_mode: 0
+    columns: 10 #鍵盤列數，超過則自動換行，默認30列
+    width: 10
+    lock: true
+    label_transform: uppercase #uppercase|none 中文模式下的字母標籤自動大寫
+    key_symbol_offset_x: 0
+    key_symbol_offset_y: 0
+    key_text_offset_x: 0
+    key_text_offset_y: 0
+    key_hint_offset_x: 0
+    key_hint_offset_y: 0
+    key_press_offset_x: 2
+    key_press_offset_y: 2
+    keys:
+    - {click: 'q', long_click: '1', swipe_up: '1'}
+    - {click: 'w', long_click: '2', swipe_up: '2'}
+    - {click: 'e', long_click: '3', swipe_up: '3'}
+    - {click: 'r', long_click: '4', swipe_up: '4'}
+    - {click: 't', long_click: '5', swipe_up: '5'}
+    - {click: 'y', long_click: '6', swipe_up: '6'}
+    - {click: 'u', long_click: '7', swipe_up: '7'}
+    - {click: 'i', long_click: '8', swipe_up: '8'}
+    - {click: 'o', long_click: '9', swipe_up: '9'}
+    - {click: 'p', long_click: '0', swipe_up: '0'}
+    - {width: 5}
+    - {click: 'a', long_click: '~', swipe_up: '~'}
+    - {click: 's', long_click: '!', swipe_up: '!'}
+    - {click: 'd', long_click: ShellDollar, swipe_up: ShellDollar}
+    - {click: 'f', long_click: ShellEqualsSign, swipe_up: ShellEqualsSign}
+    - {click: 'g', long_click: ShellPipe, swipe_up: ShellPipe}
+    - {click: 'h', long_click: "'", swipe_up: "'"}
+    - {click: 'j', long_click: '"', swipe_up: '"'}
+    - {click: 'k', long_click: '*', swipe_up: '*'}
+    - {click: 'l', long_click: '?', swipe_up: '?'}
+    - {width: 5}
+    - {click: Shift_L, long_click: Shift_L, swipe_up: ShellHash, label_symbol: '#', send_bindings: false, width: 15}
+    - {click: 'z', long_click: '(', swipe_up: '('}
+    - {click: 'x', long_click: ')', swipe_up: ')'}
+    - {click: 'c', long_click: '-', swipe_up: '-'}
+    - {click: 'v', long_click: '_', swipe_up: '_'}
+    - {click: 'b', long_click: ':', swipe_up: ':'}
+    - {click: 'n', long_click: ShellAmpersand, swipe_up: ShellAmpersand}
+    - {click: 'm', long_click: "/", swipe_up: "/"}
+    - {click: BackSpace, width: 15}
+    - {click: Keyboard_symbols, long_click: '`', swipe_up: '`', width: 12.5}
+    - {click: Keyboard_number, long_click: ShellBackslashSign, swipe_up: ShellBackslashSign, width: 12.5}
+    - {click: '，', ascii: ',', long_click: '<', swipe_up: '<'}
+    - {click: space, swipe_left: Left, swipe_right: Right, width: 30}
+    - {click: '。', ascii: '.', long_click: '>', swipe_up: '>'}
+    - {click: Mode_switch, long_click: Hide}
+    - {click: Return, width: 15}
+  number:
+    name: 數字
+    author: "hev <r@hevcc>"
+    ascii_mode: 1
+    width: 20
+    keys:
+    - {click: '+', long_click: '±', swipe_up: '±'}
+    - {click: '1', long_click: '!', swipe_up: '!'}
+    - {click: '2', long_click: '@', swipe_up: '@'}
+    - {click: '3', long_click: '#', swipe_up: '#'}
+    - {click: '*', long_click: '×', swipe_up: '×'}
+    - {click: '-', long_click: '_', swipe_up: '_'}
+    - {click: '4', long_click: '$', swipe_up: '$'}
+    - {click: '5', long_click: '%', swipe_up: '%'}
+    - {click: '6', long_click: '^', swipe_up: '^'}
+    - {click: '/', long_click: '÷', swipe_up: '÷'}
+    - {click: '=', long_click: '≠', swipe_up: '≠'}
+    - {click: '7', long_click: '&', swipe_up: '&'}
+    - {click: '8', long_click: '*', swipe_up: '*'}
+    - {click: '9', long_click: '(', swipe_up: '('}
+    - {click: BackSpace}
+    - {click: Keyboard_default, long_click: Keyboard_symbols, swipe_up: Keyboard_symbols}
+    - {click: '.', long_click: ':', swipe_up: ':'}
+    - {click: '0', long_click: ')', swipe_up: ')'}
+    - {click: space, long_click: ',', swipe_up: ',', swipe_left: Left, swipe_right: Right}
+    - {click: Return}
+  symbols:
+    name: 符號
+    author: "hev <r@hev.cc>"
+    ascii_mode: 1
+    width: 10
+    keys:
+    - {click: '!', long_click: '1', swipe_up: '1'}
+    - {click: '@', long_click: '2', swipe_up: '2'}
+    - {click: '#', long_click: '3', swipe_up: '3'}
+    - {click: '$', long_click: '4', swipe_up: '4'}
+    - {click: '%', long_click: '5', swipe_up: '5'}
+    - {click: '^', long_click: '6', swipe_up: '6'}
+    - {click: '&', long_click: '7', swipe_up: '7'}
+    - {click: '*', long_click: '8', swipe_up: '8'}
+    - {click: '(', long_click: '9', swipe_up: '9'}
+    - {click: ')', long_click: '0', swipe_up: '0'}
+    - {click: '~', long_click: '`', swipe_up: '`'}
+    - {click: '+', long_click: '±', swipe_up: '±'}
+    - {click: '-', long_click: '_', swipe_up: '_'}
+    - {click: '=', long_click: '≠', swipe_up: '≠'}
+    - {click: '|', long_click: '¦', swipe_up: '¦'}
+    - {click: '\', long_click: '|', swipe_up: '|'}
+    - {click: '[', long_click: '{', swipe_up: '{'}
+    - {click: ']', long_click: '}', swipe_up: '}'}
+    - {click: '{', long_click: '[', swipe_up: '['}
+    - {click: '}', long_click: ']', swipe_up: ']'}
+    - {click: '`', long_click: '~', swipe_up: '~'}
+    - {click: '"', long_click: '''', swipe_up: ''''}
+    - {click: '''', long_click: '"', swipe_up: '"'}
+    - {click: ':', long_click: ';', swipe_up: ';'}
+    - {click: ';', long_click: ':', swipe_up: ':'}
+    - {click: '<', long_click: ',', swipe_up: ','}
+    - {click: '>', long_click: '.', swipe_up: '.'}
+    - {click: '?', long_click: '/', swipe_up: '/'}
+    - {click: '/', long_click: '?', swipe_up: '?'}
+    - {click: BackSpace}
+    - {click: Keyboard_default, long_click: Keyboard_number, swipe_up: Keyboard_number, width: 15}
+    - {click: Keyboard_next}
+    - {click: '≈', long_click: '°', swipe_up: '°'}
+    - {click: space, swipe_left: Left, swipe_right: Right, width: 30}
+    - {click: '…', long_click: '‥', swipe_up: '‥'}
+    - {click: Mode_switch, long_click: Hide}
+    - {click: Return, width: 15}
+  symbols_e:
+    name: 符號E
+    author: "hev <r@hev.cc>"
+    ascii_mode: 1
+    width: 10
+    keys:
+    - {click: '①', long_click: '⑪', swipe_up: '⑪'}
+    - {click: '②', long_click: '⑫', swipe_up: '⑫'}
+    - {click: '③', long_click: '⑬', swipe_up: '⑬'}
+    - {click: '④', long_click: '⑭', swipe_up: '⑭'}
+    - {click: '⑤', long_click: '⑮', swipe_up: '⑮'}
+    - {click: '⑥', long_click: '⑯', swipe_up: '⑯'}
+    - {click: '⑦', long_click: '⑰', swipe_up: '⑰'}
+    - {click: '⑧', long_click: '⑱', swipe_up: '⑱'}
+    - {click: '⑨', long_click: '⑲', swipe_up: '⑲'}
+    - {click: '⑩', long_click: '⑳', swipe_up: '⑳'}
+    - {click: '☐', long_click: '☑', swipe_up: '☑'}
+    - {click: '∡', long_click: '∢', swipe_up: '∢'}
+    - {click: '℃', long_click: '℉', swipe_up: '℉'}
+    - {click: '←', long_click: '→', swipe_up: '→'}
+    - {click: '↑', long_click: '↓', swipe_up: '↓'}
+    - {click: '↔', long_click: '↕', swipe_up: '↕'}
+    - {click: '↺', long_click: '↻', swipe_up: '↻'}
+    - {click: '⇄', long_click: '⇅', swipe_up: '⇅'}
+    - {click: '≤', long_click: '≥', swipe_up: '≥'}
+    - {click: '♂', long_click: '♀', swipe_up: '♀'}
+    - {click: '⚖', long_click: '♔', swipe_up: '♔'}
+    - {click: '♺', long_click: '☘', swipe_up: '☘'}
+    - {click: '✆', long_click: '✉', swipe_up: '✉'}
+    - {click: '✈', long_click: '⚓', swipe_up: '⚓'}
+    - {click: '☁', long_click: '☀', swipe_up: '☀'}
+    - {click: '☂', long_click: '❄', swipe_up: '❄'}
+    - {click: '☢', long_click: '☣', swipe_up: '☣'}
+    - {click: '⚠', long_click: '⚡', swipe_up: '⚡'}
+    - {click: '⚔', long_click: '☠', swipe_up: '☠'}
+    - {click: BackSpace}
+    - {click: Keyboard_default, long_click: Keyboard_number, swipe_up: Keyboard_number, width: 15}
+    - {click: Keyboard_prev}
+    - {click: '✓', long_click: '✗', swipe_up: '✗'}
+    - {click: space, swipe_left: Left, swipe_right: Right, width: 30}
+    - {click: '⚛', long_click: '⌘', swipe_up: '⌘'}
+    - {click: Mode_switch, long_click: Hide}
+    - {click: Return, width: 15}
+
+tool_bar:
+  button_spacing: 5 # 按钮间距
+  button_font: iconfont.ttf # 按钮字体
+  back_style: "ic@arrow-left" # 左侧返回按钮样式
+
+  expand_button: &expand_button
+    foreground:
+      style: "ic@emoticon"
+    action: liquid_keyboard_history
+
+  paste_button: &paste_button
+    foreground:
+      style: "ic@content_paste"
+      font_size: 18  # 按钮字体大小
+      padding: 10
+    action: paste
+
+  copy_button: &copy_button
+    foreground:
+      style: "ic@content_copy"
+      font_size: 18  # 按钮字体大小
+      padding: 10
+    action: copy
+
+  cut_button: &cut_button
+    foreground:
+      style: "ic@content_cut"
+      font_size: 18  # 按钮字体大小
+      padding: 10
+    action: cut
+
+  select_all_button: &select_all_button
+    foreground:
+      style: "ic@select_all"
+      font_size: 18  # 按钮字体大小
+      padding: 10
+    action: select_all
+
+  ascii_mode_button: &ascii_mode_button
+    foreground:
+      option_styles: ["中", "En"] # 样式也可以为表，将根据 action 的 toggle 决定
+      font_size: 18  # 按钮字体大小
+      padding: 10
+    action: Mode_switch
+
+  # 右侧按钮列表（从右向左排列）
+  buttons: [ *expand_button, *paste_button, *copy_button, *cut_button, *select_all_button, *ascii_mode_button]
+
+liquid_keyboard:
+  # 目前只能直接写参数，不支持变量或者fallback机制。
+  # 缺少参数时，自动从style中加载参数。除非需要指定liquid_keyboard使用与主键盘不同的背景色、背景图，否则不应设置被注释掉的参数。
+  key_height: 35      #按键高度
+  single_width: 60    #single类型的按键宽度
+  margin_x: 5       #左右按键间隙的1/2
+  fixed_key_bar: # 固定按键条
+    position: bottom # 摆放位置（在滚动区域的……） top|bottom|left|right
+    keys: # 按键（显示名称为对应的label，不能放太多）
+      - liquid_keyboard_exit
+      - LiquidCategories
+      - LiquidSpace
+      - LiquidBackSpace
+      - Return
+  keyboards: [history, emoji, yanwen, symbol, list, unit, pinyin, lation, yinbiao, grease, jp, korea, rusa, script_symbols, ids, categories]  #tab列表
+  categories:
+    name: 分类
+    type: TABS
+  history:
+    name: 常用
+    type: HISTORY
+  emoji:
+    type: SINGLE
+    name: 表情
+    keys: "😀😃😄😁😆😅🤣😂🙂🙃🫠😉😊😇🥰😍🤩😘😗☺😚😙🥲😋😛😜🤪😝🤑🤗🤭🫢🫣🤫🤔🫡🤐🤨😐😑😶🫥😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳🥸😎🤓🧐😕🫤😟🙁☹😮😯😲😳🥺🥹😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬😈👿💀☠💩🤡👹👺👻👽👾🤖😺😸😹😻😼😽🙀😿😾🙈🙉🙊💌💘💝💖💗💓💞💕💟❣💔❤🧡💛💚💙💜🤎🖤🤍💋💯💢💥💫💦💨🕳💬🗨🗯💭💤👋🤚🖐✋🖖🫱🫲🫳🫴👌🤌🤏✌🤞🫰🤟🤘🤙👈👉👆🖕👇☝🫵👍👎✊👊🤛🤜👏🙌🫶👐🤲🤝🙏✍💅🤳💪🦾🦿🦵🦶👂🦻👃🧠🫀🫁🦷🦴👀👁👅👄🫦👶🧒👦👧🧑👱👨🧔👩🧓👴👵🙍🙎🙅🙆💁🙋🧏🙇🤦🤷👮🕵💂🥷👷🫅🤴👸👳👲🧕🤵👰🤰🫃🫄🤱👼🎅🤶🦸🦹🧙🧚🧛🧜🧝🧞🧟🧌💆💇🚶🧍🧎🏃💃🕺🕴👯🧖🧗🤺🏇⛷🏂🏌🏄🚣🏊⛹🏋🚴🚵🤸🤼🤽🤾🤹🧘🛀🛌👭👫👬💏💑👪🗣👤👥🫂👣🏻🏼🏽🏾🏿🦰🦱🦳🦲🐵🐒🦍🦧🐶🐕🦮🐩🐺🦊🦝🐱🐈🦁🐯🐅🐆🐴🐎🦄🦓🦌🦬🐮🐂🐃🐄🐷🐖🐗🐽🐏🐑🐐🐪🐫🦙🦒🐘🦣🦏🦛🐭🐁🐀🐹🐰🐇🐿🦫🦔🦇🐻🐨🐼🦥🦦🦨🦘🦡🐾🦃🐔🐓🐣🐤🐥🐦🐧🕊🦅🦆🦢🦉🦤🪶🦩🦚🦜🐸🐊🐢🦎🐍🐲🐉🦕🦖🐳🐋🐬🦭🐟🐠🐡🦈🐙🐚🪸🐌🦋🐛🐜🐝🪲🐞🦗🪳🕷🕸🦂🦟🪰🪱🦠💐🌸💮🪷🏵🌹🥀🌺🌻🌼🌷🌱🪴🌲🌳🌴🌵🌾🌿☘🍀🍁🍂🍃🪹🪺🍄🍇🍈🍉🍊🍋🍌🍍🥭🍎🍏🍐🍑🍒🍓🫐🥝🍅🫒🥥🥑🍆🥔🥕🌽🌶🫑🥒🥬🥦🧄🧅🥜🫘🌰🍞🥐🥖🫓🥨🥯🥞🧇🧀🍖🍗🥩🥓🍔🍟🍕🌭🥪🌮🌯🫔🥙🧆🥚🍳🥘🍲🫕🥣🥗🍿🧈🧂🥫🍱🍘🍙🍚🍛🍜🍝🍠🍢🍣🍤🍥🥮🍡🥟🥠🥡🦀🦞🦐🦑🦪🍦🍧🍨🍩🍪🎂🍰🧁🥧🍫🍬🍭🍮🍯🍼🥛☕🫖🍵🍶🍾🍷🍸🍹🍺🍻🥂🥃🫗🥤🧋🧃🧉🧊🥢🍽🍴🥄🔪🫙🏺🌍🌎🌏🌐🗺🗾🧭🏔⛰🌋🗻🏕🏖🏜🏝🏞🏟🏛🏗🧱🪨🪵🛖🏘🏚🏠🏡🏢🏣🏤🏥🏦🏨🏩🏪🏫🏬🏭🏯🏰💒🗼🗽⛪🕌🛕🕍⛩🕋⛲⛺🌁🌃🏙🌄🌅🌆🌇🌉♨🎠🛝🎡🎢💈🎪🚂🚃🚄🚅🚆🚇🚈🚉🚊🚝🚞🚋🚌🚍🚎🚐🚑🚒🚓🚔🚕🚖🚗🚘🚙🛻🚚🚛🚜🏎🏍🛵🦽🦼🛺🚲🛴🛹🛼🚏🛣🛤🛢⛽🛞🚨🚥🚦🛑🚧⚓🛟⛵🛶🚤🛳⛴🛥🚢✈🛩🛫🛬🪂💺🚁🚟🚠🚡🛰🚀🛸🛎🧳⌛⏳⌚⏰⏱⏲🕰🕛🕧🕐🕜🕑🕝🕒🕞🕓🕟🕔🕠🕕🕡🕖🕢🕗🕣🕘🕤🕙🕥🕚🕦🌑🌒🌓🌔🌕🌖🌗🌘🌙🌚🌛🌜🌡☀🌝🌞🪐⭐🌟🌠🌌☁⛅⛈🌤🌥🌦🌧🌨🌩🌪🌫🌬🌀🌈🌂☂☔⛱⚡❄☃⛄☄🔥💧🌊🎃🎄🎆🎇🧨✨🎈🎉🎊🎋🎍🎎🎏🎐🎑🧧🎀🎁🎗🎟🎫🎖🏆🏅🥇🥈🥉⚽⚾🥎🏀🏐🏈🏉🎾🥏🎳🏏🏑🏒🥍🏓🏸🥊🥋🥅⛳⛸🎣🤿🎽🎿🛷🥌🎯🪀🪁🎱🔮🪄🎮🕹🎰🎲🧩🧸🪅🪩🪆♠♥♦♣♟🃏🀄🎴🔫🎭🖼🎨🧵🪡🧶🪢👓🕶🥽🥼🦺👔👕👖🧣🧤🧥🧦👗👘🥻🩱🩲🩳👙👚👛👜👝🛍🎒🩴👞👟🥾🥿👠👡🩰👢👑👒🎩🎓🧢🪖⛑📿💄💍💎🔇🔈🔉🔊📢📣📯🔔🔕🎼🎵🎶🎙🎚🎛🎤🎧📻🎷🪗🎸🎹🎺🎻🪕🥁🪘📱📲☎📞📟📠🔋🪫🔌💻🖥🖨⌨🖱🖲💽💾💿📀🧮🎥🎞📽🎬📺📷📸📹📼🔍🔎🕯💡🔦🏮🪔📔📕📖📗📘📙📚📓📒📃📜📄📰🗞📑🔖🏷💰🪙💴💵💶💷💸💳🧾💹✉📧📨📩📤📥📦📫📪📬📭📮🗳✏✒🖋🖊🖌🖍📝💼📁📂🗂📅📆🗒🗓📇📈📉📊📋📌📍📎🖇📏📐✂🗃🗄🗑🔒🔓🔏🔐🔑🗝💣🔨🪓⛏⚒🛠🗡⚔🪃🏹🛡🪚🔧🪛🔩⚙🗜⚖🦯🔗⛓🪝🧰🧲🪜⚗🧪🧫🧬🔬🔭📡💉🩸💊🩹🩼🩺🩻🚪🛗🪞🪟🛏🛋🪑🚽🪠🚿🛁🪤🪒🧴🧷🧹🧺🧻🪣🧼🫧🪥🧽🧯🛒🧿🪬🚬⚰🪦⚱🗿🪧🪪🏧🚮🚰♿🚹🚺🚻🚼🚾🛂🛃🛄🛅⚠🚸⛔🚫🚳🚭🚯🚱🚷📵🔞☢☣⬆↗➡↘⬇↙⬅↖↕↔↩↪⤴⤵🔃🔄🔙🔚🔛🔜🔝🛐⚛🕉✡☸☯✝☦☪☮🕎🔯♈♉♊♋♌♍♎♏♐♑♒♓⛎🔀🔁🔂▶⏩⏭⏯◀⏪⏮🔼⏫🔽⏬⏸⏹⏺⏏🎦🔅🔆📶📳📴♀♂⚧✖➕➖➗🟰♾‼⁉❓❔❕❗〰💱💲⚕♻⚜🔱📛🔰⭕✅☑✔❌❎➰➿〽✳✴❇©®™🔟🔠🔡🔢🔣🔤🅰🆎🅱🆑🆒🆓ℹ🆔Ⓜ🆕🆖🅾🆗🅿🆘🆙🆚🈁🈂🈷🈶🈯🉐🈹🈚🈲🉑🈸🈴🈳㊗㊙🈺🈵🔴🟠🟡🟢🔵🟣🟤⚫⚪🟥🟧🟨🟩🟦🟪🟫⬛⬜◼◻◾◽▪▫🔶🔷🔸🔹🔺🔻💠🔘🔳🔲🏁🚩🎌🏴🏳"
+  symbol:
+    name: 特殊
+    type: SINGLE
+    keys: "÷‰‱≈≉△▽○◇□☆▲▼●◆■★▷◁▶◀♻♲†⚝✡⚹✦✸✹￼�×⌫☑☒✅❎✔✘✓✗☀☼☽☾◑◐㏂㏘☭♀♂☹☻☠☜☝☞☚☟☛▪•‥…∷※♩♪♫♬§°♭♯♮‖¶№◎¤۞℗®©卍卐℡™㏇Φ⇦⇧⇨⇩⇪↖↑↗←↔→↙↓↘⇄⇅⇆⇤↩⇥▸◂▴▾◤◥◣◢㊤㊧㊥㊨㊦❏❐◲〼▢▣↶✁↷✍⏍ϟ📝✎✆☱☰☴⚿⛮⚙☲☯☵⛶☩☐☳☷☶💬🗨⟲ღ✈☂🎤🌐🔍"
+  unit:
+    name: 单位
+    type: SINGLE
+    keys: "℃¥$€฿￡㎡m³℉￥£￠₠¹²³⁴⁵ⁿ⁶⁷⁸⁹⁰ˣ⁺⁻⁼⁽⁾½⅓¼⅔¾₁₂₃₄₅ₙ₆₇₈₉₀ₓ₊₋₌₍₎℅"
+  list:
+    name: 列表
+    type: SINGLE
+    keys: "①②③④⑤⑥⑦⑧⑨⑩⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩➊➋➌➍➎➏➐➑➒➓㊀㊁㊂㊃㊄㊅㊆㊇㊈㊉ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
+  pinyin:
+    name: 拼音
+    type: SINGLE
+    keys: "āáǎàōóēéěèǒòīíǐìūúǖǘǚǜǔùêüńňㄚㄛㄜㄧㄨㄩㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"
+  script_symbols:
+    name: 𝒶𝒜
+    type: SINGLE
+    keys: "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"
+  grease:
+    type: SINGLE
+    name: 希腊
+    keys: "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψω"
+  rusa:
+    name: 俄语
+    type: SINGLE
+    keys: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  lation:
+    name: 拉丁
+    type: SINGLE
+    keys: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞŠŸŒàáâãäåæçèéêëìíîïðñòóõôöøùúûüýþšÿœ"
+  korea:
+    type: SINGLE
+    name: "韩文"
+    keys: "dㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅚㅆㅉ㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻㈀㈁㈂㈃㈄㈅㈆㈇㈈㈉㈊㈋㈌㈍㈎㈏㈐㈑㈒㈓㈔㈕㈖㈗㈘㈙㈚㈛"
+  yinbiao:
+    type: SINGLE
+    name: "音标"
+    keys: ["a:", "ɔ:", "ɜː", "i:", "u:", "ʌ", "ɒ", "ə", "ɪ", "ʊ", "e", "æ", "eɪ", "aɪ", "ɔɪ", "ɪə", "eə", "ʊə", "əʊ", "aʊ", "p", "t", "k", "f", "θ", "s", "b", "d", "g", "v", "ð", "z", "ʃ", "h", "ts", "tʃ", "j", "tr", "ʒ", "r", "dz", "dʒ", "dr", "w", "m", "n", "ŋ", "l"]
+  yanwen:
+    type: SINGLE
+    name: "颜文"
+    keys: ["⎛⎝≥⏝⏝≤⎠⎞", "^_^", "^ω^", "^o^", "~\\(≧▽≦)/~", "*^_^*", "↖(^ω^)↗", "(^o^)／", "(=^▽^=)", "=^_^=", "(*^ω^*)", "٩(๑^o^๑)۶", "o(￣▽￣)o", "Y(^_^)Y", "٩( 'ω' )و", "╰(*´︶`*)╯", "*罒▽罒*", "ヾ ^_^♪", "=￣ω￣=", "︿(￣︶￣)︿", "(´▽｀)ノ♪", "乁( ˙ ω˙乁)", "✧*｡٩(ˊωˋ*)و✧*｡", "～(￣▽￣～)(～￣▽￣)～", "QwQ", "(●—●)", "(๑• . •๑)", "ヾ(≧O≦)〃嗷~", "罒ω罒", "(｡ì _ í｡)", "(๑•ี_เ•ี๑)", "ㄟ(≧◇≦)ㄏ", "(*/ω＼*)", "●▽●", "٩(๑òωó๑)۶", "✺◟(∗❛ัᴗ❛ั∗)◞✺", "( σ'ω')σ", "♡＾▽＾♡", "(๑•̀ㅂ•́)و✧", "(ง •̀_•́)ง", "(｡･ω･｡)ﾉ♡", "(☆_☆)", "(๑°3°๑)", "_(•̀ω•́ 」∠)_", "♪～(´ε｀　)", "～(^з^)-☆", "(´∀｀)♡", "ლ(´ڡ`ლ)", "(＞﹏＜)", "T_T", "⊙︿⊙", "〒▽〒", "⊙﹏⊙", "π_π", "(｡•́︿•̀｡)", "(ToT)/~~~", "╯﹏╰", "ಥ_ಥ", "(╥╯^╰╥)", "(〃′o`)", "●﹏●", "( •̥́ ˍ •̀ू )", "(つд⊂)", "心塞(´-ωก`)", "(╥﹏╥)", "┭┮﹏┭┮", "（；´д｀）ゞ", "(´;︵;`)", "(。﹏。)", "┗( T﹏T )┛", "QAQ", "ヘ(_ _ヘ)", "╰（‵□′）╯", "(*￣︿￣)", ">o<", "(-`ェ´-怒)", "ヽ(‘⌒´メ)ノ", "(*｀Ω´*)v", "(｡•ˇ‸ˇ•｡)", "(怒｀Д´怒)", "٩(๑`^´๑)۶", "(;｀O´)o", "╰_╯", "(#｀皿´)<怒怒怒!!!", "<(｀^´)>", "（｀Δ´）！", "ψ(｀∇´)ψ", "(；′⌒`)", "s(・｀ヘ´・;)ゞ", "(▼皿▼#)", "￣へ￣", "←_←", "（╯‵□′）╯︵┴─┴", "（▼へ▼メ）", "☄ฺ(◣д◢)☄ฺ", "→_→", "⊙_⊙", "d(ŐдŐ๑)", "Σ( ° △ °|||)︴", "(((φ(◎ロ◎;)φ)))", "⊙▽⊙", "(๑ŐдŐ)b", "╭(°A°`)╮", "(๑òᆺó๑)", "⊙ω⊙", "Σ(っ °Д °;)っ", " (ﾟДﾟ≡ﾟдﾟ)!?", "( *・ω・)✄╰ひ╯", "(⊙x⊙;)", "┌(。Д。)┐", "(°ー°〃)", "︽⊙_⊙︽", "!!!∑(°Д°ノ)ノ", "(๑ŐдŐ)b☆d(ŐдŐ๑)", "Σ⊙▃⊙川", "ヽ(*。>Д<)o゜", "━((*′д｀)爻(′д｀*))━!!!!", "=_=", "╮(╯_╰)╭", "（︶︿︶）", "_(:з」∠)_", "@_@", "╮(╯▽╰)╭", "(＠￣ー￣＠)", "_(:3」∠❀)_", "눈_눈", "╭(╯ε╰)╮", "(ー_ー)!!", "_(:D)∠)_", "o_O", "╭(╯^╰)╮", "(；一_一)", "´_>`", "-_-#", "┑(￣Д ￣)┍", "≡￣﹏￣≡", "○|￣|_", "-_-||", "ㄟ( ▔, ▔ )ㄏ", "( ＿ ＿)ノ｜壁", "▄█▀█●"]
+  ids:
+    type: SINGLE
+    name: IDS
+    keys: "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻↷↔"
+  jp:
+    type: SINGLE
+    name: 假名
+    keys: "あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんアィイウェエオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロワヲン"
