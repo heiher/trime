@@ -168,7 +168,7 @@ class LiquidLayout(
                         btns.forEachIndexed { i, btn ->
                             add(
                                 btn,
-                                lParams(matchConstraints, matchConstraints) {
+                                lParams(matchConstraints, wrapContent) {
                                     horizontalWeight = 1f
                                     if (i == 0) {
                                         startOfParent()
