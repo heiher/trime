@@ -26,8 +26,8 @@ android {
         applicationId = "com.osfans.trime"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20270101
-        versionName = "3.3.14"
+        versionCode = 20270102
+        versionName = "3.3.14.1"
 
         buildConfigField("String", "BUILDER", "\"${project.builder}\"")
         buildConfigField("long", "BUILD_TIMESTAMP", project.buildTimestamp)

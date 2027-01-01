@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.3.14.1] - 2027-01-02
+
+### 🚀 Features
+
+- Add ZhengMa table
+
 ## [3.3.14] - 2027-01-01
 
 ### 🚀 Features
